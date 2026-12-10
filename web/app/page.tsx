@@ -609,7 +609,6 @@ function EmotionScreen({
                 min={0}
                 max={100}
                 step={1}
-                aria-label={emotion.name}
                 onValueChange={([value]) =>
                   setValues((current) => ({ ...current, [emotion.id]: value }))
                 }
@@ -617,7 +616,7 @@ function EmotionScreen({
                 <Slider.Track className="slider-track">
                   <Slider.Range className="slider-range" style={{ background: emotion.color }} />
                 </Slider.Track>
-                <Slider.Thumb className="slider-thumb" style={{ background: emotion.color }} />
+                <Slider.Thumb aria-label={emotion.name} className="slider-thumb" style={{ background: emotion.color }} />
               </Slider.Root>
             </div>
           ))}
