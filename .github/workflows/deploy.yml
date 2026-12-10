@@ -23,7 +23,16 @@ jobs:
           node-version: 24
           cache: npm
           cache-dependency-path: web/package-lock.json
-      - run: npm ci
+      - name: Install dependencies
+        shell: bash
+        run: |
+          if ! npm ci > /tmp/npm-install.log 2>&1; then
+            cat /tmp/npm-install.log
+            grep 'npm error' /tmp/npm-install.log | head -15 | while IFS= read -r line; do
+              echo "::error::$line"
+            done
+            exit 1
+          fi
       - run: npx playwright install --with-deps chromium
       - run: npm run lint
       - run: npm run build
